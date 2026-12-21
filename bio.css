@@ -1,0 +1,145 @@
+/* A compact editorial colophon below the existing photographic composition. */
+:root{--bio-font:Geist,Arial,sans-serif;--bio-ink:#a8a8a5}
+.word{display:grid;justify-items:center;gap:8px;padding-bottom:0}
+.word h1{margin:0}
+.bio{margin:0;font:440 13px/1.35 var(--bio-font);letter-spacing:.065em;text-align:center;color:var(--bio-ink);text-wrap:nowrap}
+.signature{inline-size:min(100%,520px);justify-self:center;gap:14px}
+.links:not([data-finish]){inline-size:min(355px,100%);grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body .links .social:any-link{justify-content:center;min-inline-size:0;min-block-size:46px}
+body .links .social:any-link .external{flex:none}
+body .links .social:any-link > span{white-space:nowrap}
+@media(min-height:541px) and (max-width:700px){.room .signature{gap:13px}}
+@media(max-width:350px){.bio{font-size:12px}.links:not([data-finish]){gap:4px}}
+@media(max-height:500px){
+ .room{gap:10px}.room .tree{width:min(85vw,calc((100dvh - 151px)*var(--art-ratio)),520px)}
+ .room .signature{gap:4px}.word{gap:3px}.bio{font-size:12px}
+}
+/* A — Colophon. The references read as an editorial index, not controls. */
+html[data-bio-layout="A"] .room .signature {
+  gap: 0;
+  justify-items: center;
+  inline-size: min(100%, 34rem);
+  justify-self: center;
+}
+html[data-bio-layout="A"] .signature .word { padding: 0 0 .11em; }
+html[data-bio-layout="A"] .signature .word h1 {
+  font-family: Signature, Georgia, serif;
+  font-kerning: normal;
+  letter-spacing: -.012em;
+  line-height: 1.035;
+}
+html[data-bio-layout="A"] .signature .bio {
+  margin: 3px 0 0;
+  color: #a7a5a2;
+  font: 380 13px/1.5 Geist, Arial, sans-serif;
+  letter-spacing: .035em;
+  text-align: center;
+}
+html[data-bio-layout="A"] .signature .links {
+  --social-ink: #d3d1ce;
+  --social-bright: #f7f5f2;
+  --social-rail: #454441;
+  --social-rail-hot: #cfcdca;
+  --social-rail-bottom: 5px;
+  --social-rail-left: 0px;
+  --social-rail-right: 0px;
+  display: grid;
+  inline-size: min(100%, 340px);
+  grid-template-columns: max-content max-content max-content;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 6px;
+  margin: 14px 0 0;
+}
+html[data-bio-layout="A"] .signature .links > a.social:any-link {
+  inline-size: auto;
+  min-inline-size: 44px;
+  min-block-size: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 1px;
+  white-space: nowrap;
+  font: 450 13px/1.14 Geist, Arial, sans-serif;
+  letter-spacing: -.008em;
+}
+html[data-bio-layout="A"] .signature .links > a.social .icon { display:none; }
+html[data-bio-layout="A"] .signature .links > a.social .external {
+  inline-size: 12px;
+  block-size: 12px;
+  align-self:center;
+  opacity:.8;
+}
+html[data-bio-layout="A"] .signature .links > a.social:focus-visible {
+  outline: 1px solid #e1dfdb;
+  outline-offset: 3px;
+}
+@media(min-width:701px) {
+  html[data-bio-layout="A"] .signature .bio { margin-top:5px; font-size:14px; }
+  html[data-bio-layout="A"] .signature .links { margin-top:17px; }
+}
+@media(max-width:359px) {
+  html[data-bio-layout="A"] .signature .links { inline-size:min(100%, 280px); margin-top:10px; }
+  html[data-bio-layout="A"] .signature .links > a.social:any-link { gap:5px; }
+}
+@media(max-height:540px) {
+  html[data-bio-layout="A"] .signature .links { margin-top:0; }
+}
+/* Final editorial row: center column remains precisely on the portrait axis. */
+html[data-bio-layout="A"] .signature .word h1{letter-spacing:-.014em}
+html[data-bio-layout="A"] .signature .bio{color:#aaa9a5;margin-top:3px;letter-spacing:.045em;font-weight:410}
+html[data-bio-layout="A"] .signature .links{
+ inline-size:min(100%,372px);grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+ justify-content:stretch;justify-items:stretch;column-gap:9px;margin-top:10px;
+}
+html[data-bio-layout="A"] .signature .links > a.social:any-link{
+ padding-inline:2px;gap:6px;min-width:44px
+}
+html[data-bio-layout="A"] .signature .links > a.social .icon{
+ display:block;inline-size:14px;block-size:14px;opacity:.83;flex:none
+}
+html[data-bio-layout="A"] .signature .links > .project.social .icon{inline-size:15px;block-size:15px;opacity:.95}
+html[data-bio-layout="A"] .signature .links > a.social .external{inline-size:11px;block-size:11px}
+html[data-bio-layout="A"] .signature .links > a.social:is(.github,.telegram){justify-self:center}
+@media(min-width:701px){html[data-bio-layout="A"] .signature .links{margin-top:13px}}
+@media(max-width:375px){
+ html[data-bio-layout="A"] .signature .links{column-gap:7px;inline-size:min(100%,336px)}
+ html[data-bio-layout="A"] .signature .links > a.social .external{display:none}
+}
+@media(max-width:340px){
+ html[data-bio-layout="A"] .signature .links{column-gap:5px}
+ html[data-bio-layout="A"] .signature .links > a.social:any-link{gap:4px;padding-inline:0}
+}
+@media(max-height:500px){
+ html[data-bio-layout="A"] .signature .links{margin-top:1px}
+ html[data-bio-layout="A"] .room{padding-bottom:max(13px,env(safe-area-inset-bottom))}
+}
+/* Choreography follows submitted Hybrid frames, not a second wall clock.
+   Native link hitboxes never move and remain operable during the reveal. */
+html[data-entry="first"] .signature :is(.word h1,.word .bio,.links > a.social),
+html[data-entry="first"]:not([data-pixel="on"]) .signature :is(.word h1,.word .bio,.links > a.social){
+ animation:none;opacity:var(--bio-show,0);
+ transition:opacity .32s cubic-bezier(.22,.69,.32,1),translate .34s cubic-bezier(.22,.69,.32,1);
+}
+html[data-entry="first"] .signature .links > a.social{
+ transition:opacity .28s ease-out var(--bio-link-delay,0ms), color .21s ease, scale .24s ease
+}
+html[data-entry="first"] .signature .links > a.social:nth-of-type(2){--bio-link-delay:115ms}
+html[data-entry="first"] .signature .links > a.social:nth-of-type(3){--bio-link-delay:230ms}
+html[data-entry="first"] .signature :is(.word h1,.word .bio){translate:0 var(--bio-enter-offset,3px)}
+html[data-bio-cue]:not([data-bio-cue="0"]) .signature .word h1,
+html[data-bio-cue]:not([data-bio-cue="0"]):not([data-bio-cue="1"]) .signature .bio,
+html[data-bio-cue]:is([data-bio-cue="3"],[data-bio-cue="4"],[data-bio-cue="5"]) .links > a.social:nth-of-type(1),
+html[data-bio-cue]:is([data-bio-cue="4"],[data-bio-cue="5"]) .links > a.social:nth-of-type(2),
+html[data-bio-cue="5"] .links > a.social:nth-of-type(3){--bio-show:1;--bio-enter-offset:0px}
+html[data-entry="first"] .signature:focus-within :is(.word h1,.word .bio,.links > a.social),
+html[data-entry="first"] .signature .links > a.social:active{
+ opacity:1!important;translate:none!important;transition:none!important;clip-path:none!important
+}
+@media(hover:hover) and (pointer:fine){html[data-entry="first"] .signature .links > a.social:hover{opacity:1!important;transition-delay:0ms!important}}
+@media(prefers-reduced-motion:reduce){
+ html[data-entry] .signature :is(.word h1,.word .bio,.links > a.social){
+  opacity:1!important;translate:none!important;transition:none!important
+ }
+}

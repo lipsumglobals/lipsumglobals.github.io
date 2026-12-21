@@ -1,0 +1,19 @@
+/* One optically centred composition, with the original scale and no vertical hacks. */
+.room{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));gap:clamp(20px,3dvh,28px)}
+.tree{align-self:center;max-height:none;width:min(760px,100%,calc((100dvh - clamp(153px,21dvh,220px))*var(--art-ratio)))}
+.signature{gap:clamp(15px,2.1dvh,21px)}
+#wind-soft{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.tree[data-render="canvas2d"] #wind-soft{opacity:1}.tree[data-render="canvas2d"] #wind{opacity:0}
+.tree[data-render="canvas2d"] .photo{opacity:0}
+@media(max-width:700px){.room{padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right));gap:clamp(20px,2.9dvh,25px)}.tree{width:min(470px,100%,calc((100dvh - 163px)*var(--art-ratio)))}.signature{gap:17px}}
+@media(max-height:540px){.room{gap:10px;padding-block:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-bottom))}.tree{width:min(85vw,calc((100dvh - 121px)*var(--art-ratio)),520px)}.signature{gap:10px}}
+@media(prefers-reduced-motion:reduce){#wind-soft{display:none!important}.tree .photo{opacity:1!important}}
+/* Pins stay in the native image layer, even when a slow GPU lowers the moving buffer. */
+.tree[data-render="webgl"] .photo,.tree[data-render="canvas2d"] .photo{opacity:1}
+/* Static base is part of the one-shot chromatic pass too. */
+.tree[data-color-phase="silver"][data-render="webgl"] #wind,.tree[data-color-phase="silver"][data-render="canvas2d"] #wind-soft{mask-image:linear-gradient(to bottom,#000 0%,#000 76.5%,transparent 82%)}
+#autumn-still{display:none;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.tree #autumn-still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}}
+/* The tree allows a side swipe without eating native vertical scroll or pinch zoom. */
+.tree{touch-action:pan-y pinch-zoom}
+@media (min-height:640px) and (max-width:700px){.tree{touch-action:pinch-zoom}}

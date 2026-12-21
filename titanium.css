@@ -1,0 +1,210 @@
+/* Titanium / Smoked finish. Layer after controls.css. */
+@property --control-x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --control-y { syntax: "<percentage>"; inherits: true; initial-value: 46%; }
+@property --ti-edge-light { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.links {
+  --ti-smooth: cubic-bezier(.20, .74, .22, 1);
+  --ti-return: cubic-bezier(.18, .77, .31, 1.01);
+  --ti-sheen: cubic-bezier(.37, .1, .2, 1);
+  --ti-radius: 16px;
+  --ti-text: #e6e6e6;
+  --ti-outer: #747474;
+  --ti-outer-hot: #aaaaaa;
+  --ti-face: linear-gradient(168deg, #242424e3 0%, #171717eb 41%, #101010f2 100%);
+  --ti-face-hot: linear-gradient(168deg, #343434ef 0%, #232323f0 45%, #151515f2 100%);
+  --ti-face-down: linear-gradient(168deg, #272727f0 0%, #161616f2 75%);
+  --ti-grain: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAQAAADYWf5HAAABKklEQVR42jWSCRYDIQhDAZX735jmh+n0zVIlC8GYjjvpO+fEi47QXdFz5sVeFVNz9XEntHxUoFJtU1Z6HuBanZymUE9tmps3P9jg5xoxaUs8AryBJcSxt+RFYfHSZstXGoeUvm2AN/KQhH0EsucTvTaQZuafVdM2KVyHGAcIpNSOZcNW0/izSG2vxxu0cB3WoF0mJjNxuy34Hv0ShwB0p2XzKbt0aRqkJoCihURhNJgE0rjDpUq1TgqXKRxipH15awu0QY8ghqdUwkztEPBHmEAK85Nf3Ik3+Mr4MlpumIEztL9/cup1Rz7tAWI6NxpbeWEBrmPbC+C87GyOO/fZMp+47jfmMoh4iLs9Rp8NIg6ftfC520HJ/PhoeFhBsG/WKvE+S7nIh1JD/AGZM6incM6J5gAAAABJRU5ErkJggg==");
+  --ti-edge: linear-gradient(155deg, #a4a4a4 0%, #777 29%, #656565 56%, #737373 100%);
+  --ti-depth: inset 0 1px 0 #ffffff17, inset 0 -7px 12px -8px #000b;
+  --ti-depth-hot: inset 0 1px 0 #ffffff22, inset 0 -7px 12px -8px #000a;
+  --ti-depth-down: inset 0 2px 6px #000b, inset 0 -1px 0 #ffffff10;
+  grid-template-columns: repeat(2, minmax(0, 156px));
+  gap: 12px;
+  inline-size: min(324px, calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right))));
+  max-inline-size: 100%;
+}
+.links .social {
+  --ti-lift: 0px;
+  --ti-press: 1;
+  grid-template-columns: 19px minmax(0, 1fr) 12px;
+  gap: 9px;
+  align-items: center;
+  justify-content: stretch;
+  inline-size: 100%;
+  min-inline-size: 44px;
+  min-block-size: 52px;
+  padding-inline: 13px;
+  border-radius: var(--ti-radius);
+  border-color: var(--ti-outer);
+  background: var(--ti-grain) repeat padding-box, var(--ti-face) no-repeat padding-box;
+  box-shadow: var(--ti-depth);
+  color: var(--ti-text);
+  font-size: .875rem;
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: .005em;
+  scale: var(--ti-press);
+  translate: clamp(-2px, var(--control-shift-x, 0px), 2px)
+    clamp(-2px, calc(var(--control-shift-y, 0px) - var(--ti-lift)), 2px);
+  transition:
+    border-color 250ms var(--ti-smooth), color 220ms var(--ti-smooth),
+    box-shadow 270ms var(--ti-smooth),
+    scale 210ms var(--ti-return), translate 330ms var(--ti-return),
+    --control-x 220ms var(--ti-smooth), --control-y 220ms var(--ti-smooth);
+}
+/* An animatable layer crossfades the two faces without restarting an image. */
+.links .social::before {
+  inset: 0;
+  border-radius: calc(var(--ti-radius) - 1px);
+  background:
+    linear-gradient(111deg, #fff0 23%, #ffffff0f 45%, #ffffff24 52%, #ffffff09 61%, #fff0 84%)
+      -145% 0 / 62% 100% no-repeat,
+    radial-gradient(ellipse at var(--control-x, 50%) var(--control-y, 46%), #ffffff1a, #fff0 72%),
+    var(--ti-grain) repeat,
+    var(--ti-face-hot);
+  opacity: 0;
+  transition: background-position 540ms var(--ti-sheen), opacity 300ms var(--ti-return);
+}
+.links .social::after {
+  inset: 0 9%;
+  border-radius: var(--ti-radius);
+  background: linear-gradient(180deg, #ffffff0b, #fff0 61%);
+  opacity: .8;
+}
+.links .social .icon {
+  justify-self: center;
+  inline-size: 18px;
+  block-size: 18px;
+  color: inherit;
+  transform-origin: 50% 50%;
+  transition: transform 390ms var(--ti-return), filter 220ms var(--ti-smooth);
+}
+.links .social > span:not(.icon) { align-self: center; min-inline-size: 0; }
+.links .social .external {
+  display: block;
+  justify-self: center;
+  inline-size: 12px;
+  block-size: 12px;
+  color: currentColor;
+  opacity: .64;
+  transform: translate(0, 0);
+  transition: transform 310ms var(--ti-return), opacity 220ms var(--ti-smooth);
+}
+.links .social:focus-visible {
+  outline: 1px solid #f2f2f2;
+  outline-offset: 4px;
+  border-color: var(--ti-outer-hot);
+  background: var(--ti-grain) repeat padding-box, var(--ti-face) no-repeat padding-box;
+  color: #fff;
+}
+.links .social:focus-visible::before { opacity: .54; background-position: 74% 0, 0 0, 0 0, 0 0; }
+.links .social:focus-visible .external { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .links .social:hover {
+    --ti-lift: 2px;
+    background: var(--ti-grain) repeat padding-box, var(--ti-face) no-repeat padding-box;
+    box-shadow: var(--ti-depth-hot);
+    color: #fff;
+  }
+  .links .social:hover::before { opacity: 1; background-position: 195% 0, 0 0, 0 0, 0 0; }
+  .links .social:hover .external { opacity: 1; transform: translate(1px, -1px); }
+  .links .social.github:hover .icon {
+    transform: perspective(72px) translateY(-.65px) rotateY(-12deg) scale(1.035);
+    filter: brightness(1.1);
+  }
+  .links .social.telegram:hover .icon {
+    transform: translate(1.8px, -1.35px) rotate(-8deg) scale(1.02);
+  }
+}
+/* A native anchor can snapshot .is-pressed / data-pressed without delaying the link. */
+.links .social:is(:active, .is-pressed, [data-pressed="true"]) {
+  --ti-lift: 0px;
+  --ti-press: .967;
+  background: var(--ti-grain) repeat padding-box, var(--ti-face-down) no-repeat padding-box;
+  color: #fff;
+  box-shadow: var(--ti-depth-down);
+  border-color: var(--ti-outer-hot);
+}
+.links .social:is(:active, .is-pressed, [data-pressed="true"])::before {
+  opacity: .70;
+  background-position: 94% 0, 0 0, 0 0, 0 0;
+  transition-duration: 125ms;
+}
+.links .social:active { transition-duration: 110ms; }
+
+@supports (mask-composite: exclude) {
+  .links .social:is(:any-link, :hover, :focus-visible, :active, .is-pressed, [data-pressed="true"]) {
+    border-color: transparent;
+  }
+  .links .social::after {
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    --ti-edge-light: 0;
+    background: radial-gradient(ellipse at var(--control-x, 50%) var(--control-y, 46%), rgb(255 255 255 / var(--ti-edge-light)), #fff0 64%), var(--ti-edge);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 1;
+    transition: filter 280ms var(--ti-smooth), --ti-edge-light 300ms var(--ti-return);
+  }
+  .links .social:is(:focus-visible, :hover, :active, .is-pressed, [data-pressed="true"])::after {
+    --ti-edge-light: .68;
+    filter: brightness(1.12);
+  }
+}
+
+/* Physical edge flashes once during entry; navigation has no dependency on it. */
+html[data-entry="first"] .links .social {
+  --ti-entry-sweep-at: 1.70s;
+}
+html[data-entry="first"] .links .social.telegram { --ti-entry-sweep-at: 1.81s; }
+html[data-entry="first"] .links .social::before {
+  animation: ti-entry-sweep .68s var(--ti-entry-sweep-at) var(--ti-sheen) backwards;
+}
+html[data-entry="first"] .links .social:is(:focus-visible, :hover, :active)::before { animation: none; }
+@keyframes ti-entry-sweep {
+  0% { opacity: 0; background-position: -145% 0, 0 0, 0 0, 0 0; }
+  37% { opacity: .51; }
+  100% { opacity: 0; background-position: 195% 0, 0 0, 0 0, 0 0; }
+}
+
+@media (max-width: 360px) {
+  .links { gap: 10px; }
+  .links .social {
+    grid-template-columns: 17px minmax(0, 1fr) 11px;
+    gap: 7px;
+    padding-inline: 10px;
+    font-size: .8125rem;
+  }
+  .links .social .icon { inline-size: 16px; block-size: 16px; }
+  .links .social .external { inline-size: 11px; block-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links .social,
+  .links .social:active {
+    translate: none;
+    scale: none;
+  }
+  .links .social, .links .social::before, .links .social::after,
+  .links .social .icon, .links .social .external { transition: none; animation: none !important; }
+  .links .social:is(.github, .telegram):hover .icon,
+  .links .social:hover .external { transform: none; filter: none; }
+  .links .social::before { background: var(--ti-face-hot); }
+}
+@media (forced-colors: active) {
+  .links .social:is(:any-link, :hover, :focus-visible, :active, .is-pressed, [data-pressed="true"]) {
+    border-color: ButtonText;
+    color: LinkText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .links .social::before, .links .social::after { display: none; }
+  .links .social:focus-visible { outline: 2px solid Highlight; }
+  .links .social .external { opacity: 1; }
+}
+/* Compared against physical prototypes; default is the low-reflection smoked glass. */
+.links{--ti-face:linear-gradient(151deg,#212121e8 0%,#151515f2 39%,#0a0a0af5 100%);--ti-edge:linear-gradient(151deg,#939393 0%,#686868 25%,#3f3f3f 69%,#606060 100%)}
+.links[data-finish=titanium]{--ti-face:repeating-linear-gradient(169deg,#ffffff06 0 1px,#fff0 1px 3px),linear-gradient(148deg,#252525,#111);--ti-edge:linear-gradient(153deg,#b0b0b0,#595959 70%,#7e7e7e)}
+.links[data-finish=satin]{--ti-face:linear-gradient(168deg,#232323,#141414);--ti-edge:linear-gradient(170deg,#7a7a7a,#4c4c4c 62%,#8a8a8a)}

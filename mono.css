@@ -1,0 +1,11 @@
+#mono-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){#mono-fx{display:none!important}}
+/* Avoid incidental selection and image callouts on the artwork/wordmark.
+   The page and anchors keep their native context menus, focus and zoom. */
+:where(.room,.room *){-webkit-tap-highlight-color:transparent}
+:where(.room .word,.room .word *,.room .tree,.room .tree *,.room nav .social span){
+  -webkit-user-select:none;user-select:none;
+}
+:where(.room .tree,.room .tree *){-webkit-touch-callout:none}
+:where(.room .tree img,.room nav svg){-webkit-user-drag:none}
+.room .tree .photo{pointer-events:none}

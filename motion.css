@@ -1,0 +1,49 @@
+/* V1 mastering only. No idle JS or animated shine. Existing material owns
+   the actual gloss/ambient color and shadow; only its response is timed here. */
+html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link {
+  --motion-up:cubic-bezier(.16,.79,.27,1); --motion-down:cubic-bezier(.26,.65,.36,1);
+  --step:244ms; --slope:var(--motion-up);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transform-origin:50% 62%;scale:1;translate:0 0;
+  transition:opacity 280ms ease-out var(--bio-link-delay,0ms),
+    scale var(--step) var(--slope), translate var(--step) var(--slope),
+    color var(--step) var(--slope), background-color var(--step) var(--slope),
+    border-color var(--step) var(--slope), box-shadow var(--step) var(--slope);
+}
+html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link > svg.icon {
+  transform:none;translate:0 0;scale:1;transform-origin:50% 58%;
+  transition:translate var(--step) var(--slope),scale var(--step) var(--slope),color var(--step) var(--slope),opacity var(--step) var(--slope);
+}
+html[data-material][data-buttons] .room .signature nav.links > a.social.project:any-link :is(.steg-a,.steg-b) {
+  transform-box:fill-box;transform-origin:center;translate:0 0;
+  transition:translate var(--step) var(--slope);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link:hover {--step:266ms}
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link:hover > svg.icon {opacity:1;transform:none}
+ html[data-material][data-buttons] body .room .signature nav.links > a.social.telegram:any-link:hover > svg.icon {translate:.7px -.5px}
+ html[data-material][data-buttons] body .room .signature nav.links > a.social.github:any-link:hover > svg.icon {scale:1.018}
+}
+@media (prefers-reduced-motion:no-preference){
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link:is(:active,.is-pressed,[data-pressed="true"]) {
+   --step:102ms;--slope:var(--motion-down);scale:.984;translate:0 .8px;
+ }
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link:is(:active,.is-pressed,[data-pressed="true"]) > svg.icon {opacity:1;color:#f1f0ed;transform:none}
+ html[data-material][data-buttons] body .room .signature nav.links > a.social.telegram:any-link:is(:active,.is-pressed,[data-pressed="true"]) > svg.icon {translate:1.95px -1.65px;--slope:cubic-bezier(.42,.12,.32,1)}
+ html[data-material][data-buttons] body .room .signature nav.links > a.social.github:any-link:is(:active,.is-pressed,[data-pressed="true"]) > svg.icon {scale:.947;translate:0 .3px}
+ /* Relative travel stays below 1.8px at a nominal 22px; the plate does
+    not rotate, eclipse the mountain/sun, or strobe on release. */
+ html[data-material][data-buttons] .room .signature nav.links > a.social.project:any-link:is(:active,.is-pressed,[data-pressed="true"]) .steg-a {translate:-.65px .6px}
+ html[data-material][data-buttons] .room .signature nav.links > a.social.project:any-link:is(:active,.is-pressed,[data-pressed="true"]) .steg-b {translate:1.05px -1px}
+}
+html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link:focus-visible {outline:2px solid #e4e3df;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link,
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link *,
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link::before,
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link::after {animation:none!important;transition:none!important;translate:none!important;scale:none!important}
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link > svg.icon {transform:none!important}
+}
+@media (forced-colors:active){
+ html[data-material][data-buttons] body .room .signature nav.links > a.social:any-link:focus-visible {outline-color:Highlight}
+}

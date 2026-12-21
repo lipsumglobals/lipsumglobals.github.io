@@ -1,0 +1,17 @@
+html[data-entry="first"] .tree .art{animation:none;mask-image:none;opacity:0;filter:none}
+html[data-entry="first"][data-pixel="on"] .tree .art{opacity:1}
+html[data-entry="first"] .mist{visibility:hidden}
+.pixel-intro{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:block;pointer-events:none}
+html[data-entry="first"] .word h1{animation-delay:1.55s;animation-duration:.78s}
+html[data-entry="first"] .links .social{animation-delay:1.99s;animation-duration:.63s}
+html[data-entry="first"] .links .social.telegram{animation-delay:2.13s}
+@media(prefers-reduced-motion:reduce){html[data-entry="first"] .tree .art{opacity:1}.pixel-intro{display:none!important}}
+/* Type and links share the reveal epoch even if decoding or shader startup stalls. */
+html[data-entry="first"]:not([data-pixel="on"]) .word h1,
+html[data-entry="first"]:not([data-pixel="on"]) .links .social{animation:none;opacity:0}
+html[data-entry="first"] .signature:focus-within .word h1,
+html[data-entry="first"] .signature:focus-within .links .social{animation:none;opacity:1}
+@media(prefers-reduced-motion:reduce){
+html[data-entry="first"]:not([data-pixel="on"]) .word h1,
+html[data-entry="first"]:not([data-pixel="on"]) .links .social{opacity:1}
+}

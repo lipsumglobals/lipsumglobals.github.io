@@ -1,0 +1,9 @@
+/* Approved V1: move its center column, not its width, material or typography. */
+html[data-master="1"][data-buttons="B02"][data-material="V1"]{
+  --ux-columns:minmax(0,1.13fr) minmax(0,.92fr) minmax(0,1.13fr);
+}
+@media(max-width:720px){
+  html[data-master="1"] body .room{
+    padding-inline:max(13px,env(safe-area-inset-left),env(safe-area-inset-right));
+  }
+}

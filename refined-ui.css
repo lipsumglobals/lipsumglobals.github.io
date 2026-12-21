@@ -1,0 +1,43 @@
+/* Optical pass. Source coordinates and hit geometry remain identical for all renderers. */
+:root{--lg-mobile-width:105%;--lg-size-cap:493.5px;--lg-crown-gap:19px;--lg-link-gap:11px}
+html[data-composition="A"]{--lg-mobile-width:100%;--lg-size-cap:470px;--lg-crown-gap:24px;--lg-link-gap:17px}
+html[data-composition="C"]{--lg-mobile-width:110%;--lg-size-cap:517px;--lg-crown-gap:14px;--lg-link-gap:9px}
+@media (max-width:700px) and (min-height:541px){
+ .room{gap:var(--lg-crown-gap)}
+ .room .tree{width:min(var(--lg-size-cap),var(--lg-mobile-width),calc((100dvh - 163px)*var(--art-ratio)));max-inline-size:none;justify-self:center}
+ .room .signature{gap:var(--lg-link-gap)}
+}
+.word{padding-bottom:.145em}
+.word h1{font-kerning:normal;font-optical-sizing:auto;letter-spacing:-.016em;line-height:1.04;color:#edece9}
+@media(min-height:541px) and (max-width:700px){.word h1{font-size:clamp(43px,11.45vw,53px)}}
+.links{--social-pair-width:248px;--social-gap:22px;--social-ink:#c4c4c4;--social-bright:#f3f3f3;--social-rail:#565656;--social-rail-hot:#dfdfdf;--social-radius:0px;--social-rail-left:4px;--social-rail-right:4px;--social-rail-bottom:5px}
+body .links .social:any-link{min-block-size:46px;padding-inline:4px;grid-template-columns:16px minmax(0,1fr) 13px;gap:7px;letter-spacing:0;font-size:13px;font-weight:450}
+body .links .social:any-link .external{width:13px;height:13px;opacity:.82;stroke-width:1.65}
+body .links .social:any-link.telegram .icon{width:17px;height:17px;stroke-width:1.7}
+body .links .social:any-link::after{transition:none;background:var(--social-rail)}
+body .links .social:any-link::before{
+ content:"";position:absolute;inset:auto var(--social-rail-right) var(--social-rail-bottom) var(--social-rail-left);
+ display:block;z-index:2;block-size:1px;border:0;border-radius:0;padding:0;pointer-events:none;
+ background:var(--social-rail-hot);opacity:1;mask:none;filter:none;
+ transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms cubic-bezier(.22,.73,.32,1);
+}
+body .links .social:any-link:is(:focus-visible,:active,.is-pressed,[data-pressed="true"])::before{transform:scaleX(1)}
+body .links .social:any-link:is(:hover,:focus-visible,:active,.is-pressed,[data-pressed="true"])::after{background:var(--social-rail)}
+body .links .social:any-link:focus-visible{outline:2px solid #dcdcdc;outline-offset:3px}
+body .links .social:any-link:is(:active,.is-pressed,[data-pressed="true"]){scale:.982}
+@media(hover:hover) and (pointer:fine){
+ body .links .social:any-link:hover::before{transform:scaleX(1)}
+ body .links .social:any-link:hover .external{transform:translate(1.5px,-1.5px);opacity:1}
+ body .links .social:any-link:is(.github,.telegram):hover .icon{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body .links .social:any-link::before{transition:none}
+ body .links .social:any-link:is(:hover,:active,.is-pressed,[data-pressed="true"]){scale:1}
+ body .links .social:any-link:hover .external{transform:none}
+}
+@media(forced-colors:active){
+ body .links .social:any-link::before,body .links .social:any-link::after{display:none}
+ body .links .social:any-link:focus-visible{outline-color:Highlight}
+}
+/* Extra atmosphere stays off unless opened for the A/B visual study. */
+html:not([data-mist="study"]) .mist{display:none}

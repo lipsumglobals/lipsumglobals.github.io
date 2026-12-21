@@ -1,0 +1,177 @@
+/* Farewell links: Editorial (default), Dark Satin, or Custom.
+   Add data-finish="editorial|satin|custom" to .links to compare.
+   This layer intentionally removes the earlier plated Titanium styling. */
+.links {
+  --social-ease: cubic-bezier(.22, .72, .24, 1);
+  --social-ink: #c6c6c4;
+  --social-bright: #f0efec;
+  --social-pair-width: 260px;
+  --social-gap: 22px;
+  --social-radius: 3px;
+  --social-fill: transparent;
+  --social-fill-hot: transparent;
+  --social-edge: transparent;
+  --social-edge-hot: transparent;
+  --social-rail: #3e3e3d;
+  --social-rail-hot: #8d8d89;
+  --social-rail-left: 9px;
+  --social-rail-right: 9px;
+  --social-rail-bottom: 5px;
+  --social-rail-scale: 1;
+  --social-rail-scale-hot: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  align-items: stretch;
+  inline-size: min(var(--social-pair-width), calc(100vw - 24px));
+  max-inline-size: 100%;
+  gap: var(--social-gap);
+}
+.links[data-finish="satin"] {
+  --social-pair-width: 280px;
+  --social-gap: 11px;
+  --social-radius: 9px;
+  --social-fill: #101010;
+  --social-fill-hot: #1b1b1a;
+  --social-edge: #464645;
+  --social-edge-hot: #757573;
+  --social-rail: transparent;
+  --social-rail-hot: transparent;
+}
+.links[data-finish="custom"] {
+  --social-pair-width: 260px;
+  --social-gap: 11px;
+  --social-rail: transparent;
+  --social-rail-hot: #aeaeaa;
+  --social-rail-left: 6px;
+  --social-rail-right: 6px;
+  --social-rail-bottom: 0;
+  --social-rail-scale: .2;
+  --social-rail-scale-hot: 1;
+  border-block-end: 1px solid #333331;
+}
+body .links .social:any-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: 17px minmax(0, 1fr) 11px;
+  justify-content: stretch;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 46px;
+  min-inline-size: 44px;
+  padding-inline: 8px;
+  border: 1px solid var(--social-edge);
+  border-radius: var(--social-radius);
+  background: var(--social-fill);
+  box-shadow: none;
+  color: var(--social-ink);
+  font-size: .8125rem;
+  font-weight: 430;
+  line-height: 1.2;
+  letter-spacing: .011em;
+  text-decoration: none;
+  white-space: nowrap;
+  scale: 1;
+  translate: none;
+  transition: color 210ms var(--social-ease), border-color 240ms var(--social-ease),
+    background-color 240ms var(--social-ease), scale 240ms var(--social-ease);
+  touch-action: manipulation;
+}
+body .links .social:any-link::before { content: none; animation: none !important; }
+body .links .social:any-link::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--social-rail-right) var(--social-rail-bottom) var(--social-rail-left);
+  block-size: 1px;
+  padding: 0;
+  border-radius: 0;
+  background: var(--social-rail);
+  mask: none;
+  -webkit-mask: none;
+  pointer-events: none;
+  opacity: 1;
+  filter: none;
+  transform: scaleX(var(--social-rail-scale));
+  transform-origin: left center;
+  transition: background-color 240ms var(--social-ease), transform 310ms var(--social-ease);
+}
+body .links[data-finish="custom"] .telegram:any-link::after { transform-origin: right center; }
+body .links .social:any-link .icon {
+  justify-self: center;
+  inline-size: 16px;
+  block-size: 16px;
+  transition: transform 280ms var(--social-ease);
+  clip-path: none;
+}
+body .links .social:any-link.telegram .icon { inline-size: 17px; block-size: 17px; }
+body .links .social:any-link .external {
+  inline-size: 11px;
+  block-size: 11px;
+  justify-self: end;
+  opacity: .60;
+  transition: transform 260ms var(--social-ease), opacity 210ms var(--social-ease);
+}
+body .links .social:any-link > span:not(.icon) { justify-self: start; }
+
+body .links .social:any-link:focus-visible {
+  outline: 1px solid #e8e8e5;
+  outline-offset: 3px;
+  color: var(--social-bright);
+  background: var(--social-fill-hot);
+  border-color: var(--social-edge-hot);
+}
+body .links .social:any-link:focus-visible::after {
+  background: var(--social-rail-hot);
+  transform: scaleX(var(--social-rail-scale-hot));
+}
+body .links .social:any-link:focus-visible .external { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  body .links .social:any-link:hover {
+    color: var(--social-bright);
+    background: var(--social-fill-hot);
+    border-color: var(--social-edge-hot);
+  }
+  body .links .social:any-link:hover::after {
+    background: var(--social-rail-hot);
+    transform: scaleX(var(--social-rail-scale-hot));
+  }
+  body .links .social:any-link:hover .external { opacity: .96; transform: translate(1px, -1px); }
+  body .links .social:any-link.github:hover .icon { transform: translateY(-.5px); filter: none; }
+  body .links .social:any-link.telegram:hover .icon { transform: translate(.85px, -.7px); filter: none; }
+}
+body .links .social:any-link:is(:active, .is-pressed, [data-pressed="true"]) {
+  color: #fff;
+  background: var(--social-fill-hot);
+  border-color: var(--social-edge-hot);
+  scale: .982;
+}
+body .links .social:any-link:is(:active, .is-pressed, [data-pressed="true"])::after {
+  background: var(--social-rail-hot);
+  transform: scaleX(var(--social-rail-scale-hot));
+}
+@media (max-width: 360px) {
+  .links { gap: min(var(--social-gap), 15px); }
+  body .links .social:any-link { gap: 7px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .links .social:any-link, body .links .social:any-link::after,
+  body .links .social:any-link .icon, body .links .social:any-link .external { transition: none; }
+  body .links .social:any-link:is(:active, .is-pressed, [data-pressed="true"]) { scale: 1; }
+  body .links .social:any-link:is(.github, .telegram):hover .icon,
+  body .links .social:any-link:hover .external { transform: none; }
+}
+@media (forced-colors: active) {
+  body .links .social:any-link:is(:any-link, :hover, :focus-visible, :active, .is-pressed, [data-pressed="true"]) {
+    color: LinkText;
+    border-color: ButtonText;
+    background: Canvas;
+  }
+  body .links .social:any-link::after { display: none; }
+  body .links .social:any-link:focus-visible { outline: 2px solid Highlight; }
+  body .links .social:any-link .external { opacity: 1; }
+}

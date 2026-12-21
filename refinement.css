@@ -1,0 +1,17 @@
+@property --light-front{syntax:"<percentage>";inherits:false;initial-value:-18%}
+@keyframes reveal-photo{
+ 0%,6%{--light-front:76%;filter:brightness(.006);opacity:.02}
+ 24%{--light-front:57%;filter:brightness(.20);opacity:.80}
+ 53%{--light-front:21%;filter:brightness(.76);opacity:1}
+ 100%{--light-front:-19%;filter:brightness(1);opacity:1}
+}
+html[data-entry="first"] .art{animation:reveal-photo 1.94s cubic-bezier(.17,.61,.31,1) both;mask-image:linear-gradient(to bottom,transparent var(--light-front),#000 calc(var(--light-front) + 18%))}
+html[data-entry="first"] .word h1{animation-delay:1.04s;animation-duration:.91s}
+html[data-entry="first"] .links .social{animation-delay:1.54s;animation-duration:.67s}
+html[data-entry="first"] .links .social.telegram{animation-delay:1.73s}
+html[data-entry] .signature:focus-within .links .social,html[data-entry] .signature:focus-within .word h1{animation:none}
+#needles{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.mist{background-image:url(assets/mist-plus.webp)}
+@media(prefers-reduced-motion:reduce){html[data-entry="first"] .art{mask-image:none;opacity:1;filter:none}#needles{display:none}}
+.mist{background-image:url(assets/mist-plus.webp);opacity:.19}
+@keyframes mist{from{transform:translateX(-1%);opacity:.13}to{transform:translateX(1.3%);opacity:.27}}

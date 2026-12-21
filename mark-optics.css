@@ -1,0 +1,45 @@
+html[data-material]{--proof-icon:22px}
+html[data-icon-size="18"]{--proof-icon:18px}
+html[data-icon-size="20"]{--proof-icon:20px}
+html[data-icon-size="24"]{--proof-icon:24px}
+html[data-material][data-buttons="B02"] body .room .signature .links > a.social:any-link svg.icon{
+  width:var(--proof-icon);
+  height:var(--proof-icon);
+  inline-size:var(--proof-icon);
+  block-size:var(--proof-icon);
+  flex:none;
+}
+html[data-material] body .signature .bio{color:#b4b4b4;letter-spacing:.019em}
+
+html[data-material][data-buttons="B02"] body .room .signature .links > a.social:any-link span{font-weight:450}
+html[data-material][data-buttons="B02"] body .room .signature .links > a.telegram.social:any-link svg.icon{
+  width:calc(var(--proof-icon) + 2px);inline-size:calc(var(--proof-icon) + 2px);
+}
+html[data-material][data-buttons="B02"][data-steg="S3"] body .room .signature .links > a.project.social:any-link svg.icon{
+  width:calc(var(--proof-icon) + 2px);inline-size:calc(var(--proof-icon) + 2px);
+}
+html[data-material][data-buttons="B02"] body .room .signature .links > a.github.social:any-link svg.icon{
+  width:calc(var(--proof-icon) - 1px);height:calc(var(--proof-icon) - 1px);
+  inline-size:calc(var(--proof-icon) - 1px);block-size:calc(var(--proof-icon) - 1px);
+}
+html[data-material][data-buttons="B02"] body .room .signature .links > a.telegram.social:any-link svg.icon,
+html[data-material][data-buttons="B02"][data-steg="S3"] body .room .signature .links > a.project.social:any-link svg.icon{
+  height:calc(var(--proof-icon) + 2px);block-size:calc(var(--proof-icon) + 2px);
+}
+html[data-material][data-buttons="B02"] body .room .signature .links > a.telegram.social:any-link svg.icon{
+  position:relative;inset-inline-start:-.5px;
+}
+html[data-material][data-buttons="B02"] body .room .signature .word h1{letter-spacing:-.026em}
+html[data-material][data-buttons="B02"] body .room .signature .word .bio{
+  font-size:clamp(14.5px,3.8vw,16px);letter-spacing:.012em;color:#b9b9b9
+}
+@media(max-width:350px){
+ html[data-material][data-buttons="B02"]:not([data-width="equal"]) body .room .signature .links > a.social:any-link span{font-size:13px}
+}
+/* One common icon row; preserve optical ink size without moving label baselines. */
+html[data-material][data-buttons="B02"] body .room .signature .links > a.github.social:any-link svg.icon{
+  margin-block:1.5px;
+}
+html[data-material][data-buttons="B02"]:not([data-steg="S3"]) body .room .signature .links > a.project.social:any-link svg.icon{
+  margin-block:1px;
+}

@@ -1,0 +1,173 @@
+/* Social surfaces. Default is Leaf, the quiet satin treatment.
+   Optional <div class="links" data-control="ink|seal"> to compare.
+   Keep the same emphasis, footprint, and touch target on both links. */
+.links {
+  --control-surface: #131313;
+  --control-surface-hot: #292929;
+  --control-border: #777;
+  --control-border-hot: #b7b7b7;
+  --control-ink: #e5e5e5;
+  --control-radius: 12px;
+  --control-ease: cubic-bezier(.22, .72, .24, 1);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 14px);
+  inline-size: min(100%, 20rem);
+  min-inline-size: 0;
+}
+.links[data-control="ink"] {
+  --control-surface: #0e0e0e;
+  --control-surface-hot: #202020;
+  --control-border: #656565;
+  --control-border-hot: #a7a7a7;
+  --control-radius: 7px;
+}
+.links[data-control="seal"] {
+  --control-surface: #171717;
+  --control-surface-hot: #303030;
+  --control-border: #818181;
+  --control-border-hot: #c1c1c1;
+  --control-radius: 100px;
+}
+
+.links .social {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.1vw, 11px);
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 48px;
+  padding: 0 clamp(6px, 2vw, 15px);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--control-surface);
+  color: var(--control-ink);
+  text-decoration: none;
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--control-font, inherit);
+  font-size: .875rem;
+  font-weight: 470;
+  line-height: 1.1;
+  letter-spacing: .004em;
+  scale: 1;
+  translate: var(--control-shift-x, 0) var(--control-shift-y, 0);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 260ms var(--control-ease),
+    border-color 260ms var(--control-ease), color 220ms var(--control-ease),
+    scale 170ms var(--control-ease), translate 380ms var(--control-ease);
+}
+@supports (background: color-mix(in srgb, #000 94%, transparent)) {
+  .links .social { background: color-mix(in srgb, var(--control-surface) 94%, transparent); }
+}
+.links .social::before,
+.links .social::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: max(0px, calc(var(--control-radius) - 2px));
+  pointer-events: none;
+}
+.links .social::before {
+  /* Physically quiet reflection: a narrow soft sweep plus local cursor light. */
+  background:
+    linear-gradient(108deg, transparent 33%, #ffffff12 48%, #ffffff0a 58%, transparent 73%)
+      -125% 0 / 62% 100% no-repeat,
+    radial-gradient(ellipse at var(--control-x, 52%) var(--control-y, 45%), #ffffff0c, transparent 70%);
+  opacity: 0;
+  transition: background-position 495ms var(--control-ease), opacity 260ms var(--control-ease);
+}
+.links .social::after {
+  /* Fixed ambient edge avoids the look of a glossy overlay. */
+  inset: 2px 10%;
+  background: linear-gradient(180deg, #ffffff0a, transparent 64%);
+  opacity: .63;
+  transition: opacity 260ms var(--control-ease);
+}
+.links .social .icon {
+  display: block;
+  flex: none;
+  inline-size: 17px;
+  block-size: 17px;
+  color: currentColor;
+  transform-origin: 50% 50%;
+  transition: transform 375ms var(--control-ease);
+}
+.links .social .icon svg { display: block; inline-size: 100%; block-size: 100%; }
+.links .social > span:not(.icon) { align-self: center; }
+.links .social:focus-visible {
+  outline: 1px solid #e8e8e8;
+  outline-offset: 4px;
+  background: var(--control-surface-hot);
+  border-color: var(--control-border-hot);
+  color: #fff;
+}
+.links .social:focus-visible::before { opacity: .72; background-position: 76% 0, 0 0; }
+.links .social:focus-visible::after { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .links .social:hover {
+    background: var(--control-surface-hot);
+    border-color: var(--control-border-hot);
+    color: #fff;
+  }
+  .links .social:hover::before { opacity: 1; background-position: 186% 0, 0 0; }
+  .links .social:hover::after { opacity: 1; }
+  .links .social.github:hover .icon { transform: translateY(-1px) scale(1.075); }
+  .links .social.telegram:hover .icon { transform: translate(1.5px, -1.5px) rotate(-8deg); }
+}
+.links .social:active {
+  scale: .97;
+  border-color: #b0b0b0;
+  background: #232323;
+  color: #fff;
+  transition-duration: 110ms;
+}
+
+@media (max-width: 360px) {
+  .links .social {
+    font-size: .8125rem;
+    gap: 7px;
+  }
+  .links .social .icon { inline-size: 16px; block-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links .social,
+  .links .social::before,
+  .links .social::after,
+  .links .social .icon {
+    transition: none;
+  }
+  .links .social,
+  .links .social:active {
+    translate: none;
+    scale: none;
+  }
+  .links .social:hover .icon,
+  .links .social:focus-visible .icon,
+  .links .social.github:hover .icon,
+  .links .social.telegram:hover .icon { transform: none; }
+  .links .social::before { display: none; }
+}
+@media (forced-colors: active) {
+  .links .social {
+    background: Canvas;
+    border-color: ButtonText;
+    color: LinkText;
+  }
+  .links .social::before,
+  .links .social::after { display: none; }
+  .links .social:focus-visible { outline-color: Highlight; }
+  .links .social:hover, .links .social:active, .links .social:focus-visible {
+    color: LinkText;
+    background: Canvas;
+    border-color: Highlight;
+  }
+}
